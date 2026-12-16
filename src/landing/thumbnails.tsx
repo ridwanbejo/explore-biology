@@ -366,3 +366,35 @@ export function AmoebaThumbnail() {
     </svg>
   )
 }
+
+export function PhotoreceptorThumbnail() {
+  return (
+    <svg viewBox="0 0 320 200" role="img" aria-label="Illustration of a rod and a cone">
+      <rect x="78" y="18" width="26" height="78" rx="8" fill="#f2d48a" stroke="#c9a15a" strokeWidth="2" />
+      <g stroke="#e08a3c" strokeWidth="2">
+        <line x1="82" y1="30" x2="100" y2="30" />
+        <line x1="82" y1="42" x2="100" y2="42" />
+        <line x1="82" y1="54" x2="100" y2="54" />
+        <line x1="82" y1="66" x2="100" y2="66" />
+        <line x1="82" y1="78" x2="100" y2="78" />
+      </g>
+      <rect x="86" y="96" width="10" height="16" fill="#e7b15a" />
+      <circle cx="91" cy="126" r="13" fill="#c98b5a" stroke="#a56a3a" strokeWidth="2" />
+      <circle cx="91" cy="126" r="6" fill="#6a3f8f" />
+      <line x1="91" y1="139" x2="91" y2="160" stroke="#b56b8a" strokeWidth="4" />
+      <circle cx="91" cy="168" r="8" fill="#b56b8a" stroke="#8a4458" strokeWidth="2" />
+      <path d="M214 18 L232 18 L227 92 L219 92 Z" fill="#7ec8e3" stroke="#3f8fbf" strokeWidth="2" />
+      <g stroke="#3f8fbf" strokeWidth="2">
+        <line x1="221" y1="32" x2="225" y2="32" />
+        <line x1="220" y1="46" x2="226" y2="46" />
+        <line x1="219" y1="60" x2="227" y2="60" />
+        <line x1="218" y1="74" x2="228" y2="74" />
+      </g>
+      <rect x="216" y="92" width="14" height="16" fill="#5fb0d0" />
+      <circle cx="223" cy="122" r="14" fill="#3f7fa8" stroke="#2c5e80" strokeWidth="2" />
+      <circle cx="223" cy="122" r="6" fill="#6a3f8f" />
+      <line x1="223" y1="136" x2="223" y2="156" stroke="#c45b78" strokeWidth="4" />
+      <ellipse cx="223" cy="166" rx="20" ry="9" fill="#c45b78" stroke="#8a4458" strokeWidth="2" />
+    </svg>
+  )
+}

@@ -4,6 +4,7 @@ import { EUGLENA_PART_LIST } from './apps/euglena/data/parts'
 import { ORGANELLE_LIST } from './apps/human-cell/data/organelles'
 import { LEAF_TISSUE_PART_LIST } from './apps/leaf-tissue/data/parts'
 import { NEURON_PART_LIST } from './apps/neuron/data/organelles'
+import { PHOTORECEPTOR_PART_LIST } from './apps/photoreceptor/data/parts'
 import { PARAMECIUM_PART_LIST } from './apps/paramecium/data/parts'
 import { PLANT_CELL_PART_LIST } from './apps/plant-cell/data/parts'
 import {
@@ -12,6 +13,7 @@ import {
   HumanCellThumbnail,
   LeafTissueThumbnail,
   NeuronThumbnail,
+  PhotoreceptorThumbnail,
   ParameciumThumbnail,
   PlantCellThumbnail,
 } from './landing/thumbnails'
@@ -117,6 +119,19 @@ export const CATALOG: SubApp[] = [
     partNames: PARAMECIUM_PART_LIST.map((p) => p.name),
     Thumbnail: ParameciumThumbnail,
     load: () => import('./apps/paramecium'),
+  },
+  {
+    id: 'photoreceptor',
+    title: 'Photoreceptor Cell (Retina)',
+    organism: 'Rod and cone cells of the retina',
+    italicOrganism: false,
+    summary:
+      'The light-sensing cells of the eye. Explore 13 structures: a rod and a cone from outer segment to synaptic terminal, their pigment disks, the connecting cilium, a melanopsin ganglion cell, and the mosaic of rods and cones across the retina.',
+    group: 'Animal cells',
+    topics: ['Nervous system', 'Sensory systems', 'Vision', 'Cell membrane', 'Organelles'],
+    partNames: PHOTORECEPTOR_PART_LIST.map((p) => p.name),
+    Thumbnail: PhotoreceptorThumbnail,
+    load: () => import('./apps/photoreceptor'),
   },
   {
     id: 'neuron',

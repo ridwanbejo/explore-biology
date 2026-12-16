@@ -349,3 +349,15 @@ export const CAROLINA_AMOEBA: Source = {
 export const WIKI_NEURON = wiki('Neuron', 'Neuron')
 export const WIKI_AXON = wiki('Axon', 'Axon')
 export const WIKI_DENDRITE = wiki('Dendrite', 'Dendrite')
+
+// --- Photoreceptor cell (retina) -------------------------------------------------------------
+
+export const WIKI_PHOTORECEPTOR = wiki('Photoreceptor cell', 'Photoreceptor_cell')
+export const WIKI_ROD_CELL = wiki('Rod cell', 'Rod_cell')
+export const WIKI_CONE_CELL = wiki('Cone cell', 'Cone_cell')
+export const WIKI_IPRGC = wiki('Intrinsically photosensitive retinal ganglion cell', 'Intrinsically_photosensitive_retinal_ganglion_cell')
+export const WIKI_FOVEA = wiki('Fovea centralis', 'Fovea_centralis')
+export const WIKI_RHODOPSIN = wiki('Rhodopsin', 'Rhodopsin')
+export const WIKI_VISUAL_PHOTOTRANSDUCTION = wiki('Visual phototransduction', 'Visual_phototransduction')
+export const WIKI_RETINAL_PIGMENT_EPITHELIUM = wiki('Retinal pigment epithelium', 'Retinal_pigment_epithelium')
+export const WIKI_RETINA = wiki('Retina', 'Retina')
