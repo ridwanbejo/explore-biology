@@ -263,49 +263,87 @@ export function LeafTissueThumbnail() {
 }
 
 export function NeuronThumbnail() {
+  const dendrites = [
+    'M70 90 Q50 76 36 56 Q30 46 26 36',
+    'M44 66 Q34 62 18 64',
+    'M36 56 Q46 40 52 28',
+    'M68 98 Q46 100 28 96 Q18 94 10 88',
+    'M28 96 Q22 108 14 118',
+    'M72 112 Q58 134 46 150 Q40 160 36 172',
+    'M46 150 Q32 148 20 152',
+    'M82 78 Q82 56 90 40 Q94 30 96 20',
+    'M90 40 Q104 34 112 24',
+  ]
+  const spines: [number, number][] = [[50, 74], [40, 60], [33, 44], [58, 100], [34, 98], [52, 138], [44, 156], [84, 58], [92, 34], [20, 64], [100, 34]]
+  const nissl: [number, number][] = [[80, 108], [86, 114], [108, 112], [114, 104], [78, 94], [112, 90], [92, 86]]
   return (
-    <svg viewBox="0 0 320 200" role="img" aria-label="Illustration of a multipolar neuron">
+    <svg viewBox="0 0 320 200" role="img" aria-label="Illustration of a myelinated multipolar neuron">
       <defs>
-        <marker id="term" markerWidth="10" markerHeight="10" refX="5" refY="5">
-          <circle cx="5" cy="5" r="3" fill="#d4b6c9" stroke="#a07aa0" strokeWidth="1" />
-        </marker>
+        <radialGradient id="nr-soma" cx="42%" cy="38%" r="70%">
+          <stop offset="0" stopColor="#dde3f6" />
+          <stop offset="1" stopColor="#a9b8e6" />
+        </radialGradient>
+        <radialGradient id="nr-nuc" cx="40%" cy="35%" r="70%">
+          <stop offset="0" stopColor="#b3a2d6" />
+          <stop offset="1" stopColor="#8f7bb5" />
+        </radialGradient>
       </defs>
-      {/* dendrites (left of soma) */}
-      <g stroke="#a8c68a" strokeWidth="4" strokeLinecap="round" fill="none">
-        <path d="M50 90 Q30 80 40 55 Q50 45 62 52" />
-        <path d="M50 110 Q30 120 40 145 Q50 155 62 148" />
-        <path d="M42 100 Q22 100 35 70 Q48 78 60 90" />
+      {/* dendritic tree */}
+      <g stroke="#9fb3e3" strokeWidth="3.5" strokeLinecap="round" fill="none">
+        {dendrites.map((d) => (
+          <path key={d} d={d} />
+        ))}
       </g>
-      {/* cell body (soma) */}
-      <circle cx="88" cy="100" r="28" fill="#c7a4d4" stroke="#8a5a9e" strokeWidth="3" />
-      {/* nucleus */}
-      <circle cx="88" cy="100" r="13" fill="#5b3a8a" />
-      {/* axon */}
-      <path
-        d="M116 100 Q160 100 220 100 Q250 100 262 100"
-        fill="none"
-        stroke="#c9a86a"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      {/* telodendria fanning onto target cell */}
-      <g stroke="#b9c6d4" strokeWidth="2.5" strokeLinecap="round" fill="none">
-        <path d="M262 100 Q278 88 288 80" />
-        <path d="M262 100 Q280 96 288 94" />
-        <path d="M262 100 Q278 112 288 120" />
+      <g fill="#f0a4c4">
+        {spines.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" />
+        ))}
       </g>
-      {/* target (postsynaptic) cell body */}
-      <circle cx="290" cy="100" r="14" fill="#e8eef5" stroke="#9fb0c0" strokeWidth="2" />
-      {/* synaptic terminals */}
-      <g fill="#d4b6c9" stroke="#a07aa0" strokeWidth="1">
-        <circle cx="287" cy="82" r="5" />
-        <circle cx="291" cy="95" r="5" />
-        <circle cx="289" cy="119" r="5" />
+      {/* axon hillock and axon */}
+      <path d="M118 88 Q136 96 150 98 L150 102 Q136 104 118 112 Z" fill="#b9a3e0" />
+      <line x1="150" y1="100" x2="256" y2="100" stroke="#d9c88a" strokeWidth="4" strokeLinecap="round" />
+      {/* myelin sheaths with nodes of Ranvier between them */}
+      <g fill="#f6efe0" stroke="#d8c9a8" strokeWidth="1.5">
+        <rect x="156" y="90" width="30" height="20" rx="10" />
+        <rect x="192" y="90" width="30" height="20" rx="10" />
+        <rect x="228" y="90" width="24" height="20" rx="10" />
       </g>
-      <g stroke="#a07aa0" strokeWidth="1" fill="none" opacity="0.6">
-        <path d="M276 84 L287 82" />
-        <path d="M274 98 L291 95" />
-        <path d="M276 116 L289 119" />
+      <g fill="#e05a6e">
+        <circle cx="189" cy="100" r="2.6" />
+        <circle cx="225" cy="100" r="2.6" />
+      </g>
+      {/* soma, nucleus and organelles */}
+      <ellipse cx="96" cy="100" rx="30" ry="26" fill="url(#nr-soma)" stroke="#8d9bd0" strokeWidth="2.5" />
+      <circle cx="100" cy="100" r="13" fill="url(#nr-nuc)" stroke="#6f5a95" strokeWidth="1.5" />
+      <circle cx="104" cy="102" r="4.5" fill="#4a2d6c" />
+      <g fill="#4f63a8">
+        {nissl.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" />
+        ))}
+      </g>
+      <g fill="#ef8b3a">
+        <ellipse cx="78" cy="112" rx="5" ry="2.4" transform="rotate(-25 78 112)" />
+        <ellipse cx="116" cy="94" rx="4.5" ry="2.2" transform="rotate(30 116 94)" />
+      </g>
+      <path d="M80 86 q5 -4 10 0 M80 90 q5 -4 10 0 M80 94 q5 -4 10 0" stroke="#e6c34a" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      {/* terminal branches with synaptic boutons and vesicles */}
+      <g stroke="#c9a8d8" strokeWidth="3" strokeLinecap="round" fill="none">
+        <path d="M252 100 Q268 86 282 74" />
+        <path d="M252 100 L284 100" />
+        <path d="M252 100 Q268 114 282 126" />
+      </g>
+      <g fill="#c58bd6" stroke="#9a62ad" strokeWidth="1.5">
+        <circle cx="290" cy="68" r="10" />
+        <circle cx="298" cy="100" r="10" />
+        <circle cx="290" cy="132" r="10" />
+      </g>
+      <g fill="#52d0c4">
+        <circle cx="287" cy="66" r="2" />
+        <circle cx="293" cy="70" r="2" />
+        <circle cx="295" cy="98" r="2" />
+        <circle cx="301" cy="102" r="2" />
+        <circle cx="287" cy="130" r="2" />
+        <circle cx="293" cy="134" r="2" />
       </g>
     </svg>
   )
@@ -368,33 +406,99 @@ export function AmoebaThumbnail() {
 }
 
 export function PhotoreceptorThumbnail() {
+  const rods = [62, 82, 102, 170, 190, 256]
+  const cones = [136, 222]
+  const bipolars = [82, 136, 180, 236]
+  const ganglia = [96, 176, 232]
+  const melanin: [number, number][] = [[50, 34], [72, 36], [92, 33], [118, 35], [150, 33], [160, 36], [204, 34], [240, 35], [266, 33], [124, 31]]
   return (
-    <svg viewBox="0 0 320 200" role="img" aria-label="Illustration of a rod and a cone">
-      <rect x="78" y="18" width="26" height="78" rx="8" fill="#f2d48a" stroke="#c9a15a" strokeWidth="2" />
-      <g stroke="#e08a3c" strokeWidth="2">
-        <line x1="82" y1="30" x2="100" y2="30" />
-        <line x1="82" y1="42" x2="100" y2="42" />
-        <line x1="82" y1="54" x2="100" y2="54" />
-        <line x1="82" y1="66" x2="100" y2="66" />
-        <line x1="82" y1="78" x2="100" y2="78" />
+    <svg viewBox="0 0 320 200" role="img" aria-label="Illustration of a retina cross-section with rods, cones, bipolar and ganglion cells">
+      <defs>
+        <linearGradient id="pr-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f1c4a6" />
+          <stop offset="0.2" stopColor="#d6755f" />
+          <stop offset="0.6" stopColor="#dc806a" />
+          <stop offset="1" stopColor="#f0a58f" />
+        </linearGradient>
+        <linearGradient id="pr-arrow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f7dd96" />
+          <stop offset="1" stopColor="#efc265" />
+        </linearGradient>
+      </defs>
+      <rect x="40" y="20" width="240" height="160" fill="url(#pr-bg)" />
+      {/* pigment epithelium with nuclei, melanin and villi */}
+      <rect x="40" y="6" width="240" height="30" rx="5" fill="#f4cdb1" />
+      <g fill="#eab394">
+        {Array.from({ length: 18 }, (_, i) => (
+          <path key={i} d={`M${48 + i * 13} 34 q2 12 4 0 z`} />
+        ))}
       </g>
-      <rect x="86" y="96" width="10" height="16" fill="#e7b15a" />
-      <circle cx="91" cy="126" r="13" fill="#c98b5a" stroke="#a56a3a" strokeWidth="2" />
-      <circle cx="91" cy="126" r="6" fill="#6a3f8f" />
-      <line x1="91" y1="139" x2="91" y2="160" stroke="#b56b8a" strokeWidth="4" />
-      <circle cx="91" cy="168" r="8" fill="#b56b8a" stroke="#8a4458" strokeWidth="2" />
-      <path d="M214 18 L232 18 L227 92 L219 92 Z" fill="#7ec8e3" stroke="#3f8fbf" strokeWidth="2" />
-      <g stroke="#3f8fbf" strokeWidth="2">
-        <line x1="221" y1="32" x2="225" y2="32" />
-        <line x1="220" y1="46" x2="226" y2="46" />
-        <line x1="219" y1="60" x2="227" y2="60" />
-        <line x1="218" y1="74" x2="228" y2="74" />
+      <g fill="#a56cc0">
+        {[85, 150, 205, 255].map((x) => (
+          <ellipse key={x} cx={x} cy="17" rx="11" ry="6.5" />
+        ))}
       </g>
-      <rect x="216" y="92" width="14" height="16" fill="#5fb0d0" />
-      <circle cx="223" cy="122" r="14" fill="#3f7fa8" stroke="#2c5e80" strokeWidth="2" />
-      <circle cx="223" cy="122" r="6" fill="#6a3f8f" />
-      <line x1="223" y1="136" x2="223" y2="156" stroke="#c45b78" strokeWidth="4" />
-      <ellipse cx="223" cy="166" rx="20" ry="9" fill="#c45b78" stroke="#8a4458" strokeWidth="2" />
+      <g fill="#8c4f30">
+        {melanin.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />
+        ))}
+      </g>
+      {/* rods: outer segment, narrow stalk, body with nucleus, toothed foot */}
+      {rods.map((x) => (
+        <g key={x}>
+          <rect x={x - 3.5} y="14" width="7" height="46" rx="3.5" fill="#9fca4d" stroke="#7fa83a" strokeWidth="1" />
+          <g stroke="#d3e79a" strokeWidth="1">
+            {[22, 30, 38, 46, 54].map((y) => (
+              <line key={y} x1={x - 3} y1={y} x2={x + 3} y2={y} />
+            ))}
+          </g>
+          <rect x={x - 1.5} y="60" width="3" height="8" fill="#b3d46a" />
+          <ellipse cx={x} cy="84" rx="9" ry="17" fill="#a3c853" stroke="#7fa83a" strokeWidth="1" />
+          <ellipse cx={x} cy="80" rx="4" ry="6" fill="#7d4aa3" />
+          <path d={`M${x - 5} 104 L${x - 8} 110 M${x} 104 L${x} 111 M${x + 5} 104 L${x + 8} 110`} stroke="#8fb83e" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      ))}
+      {/* cones: pointed outer segment with striations, pale blue body */}
+      {cones.map((x) => (
+        <g key={x}>
+          <path d={`M${x} 26 Q${x + 3} 30 ${x + 12} 62 L${x - 12} 62 Q${x - 3} 30 ${x} 26 Z`} fill="#b3d3e0" stroke="#7ea6b8" strokeWidth="1" />
+          <g stroke="#7ea6b8" strokeWidth="1">
+            {[36, 44, 52].map((y) => (
+              <line key={y} x1={x - 2 - (y - 30) * 0.28} y1={y} x2={x + 2 + (y - 30) * 0.28} y2={y} />
+            ))}
+          </g>
+          <rect x={x - 3.5} y="62" width="7" height="6" fill="#a9cfdd" />
+          <ellipse cx={x} cy="84" rx="11" ry="17" fill="#b9d9e6" stroke="#7ea6b8" strokeWidth="1" />
+          <ellipse cx={x} cy="80" rx="4.5" ry="6.5" fill="#7d4aa3" />
+          <path d={`M${x - 8} 104 L${x - 12} 111 M${x - 3} 104 L${x - 4} 112 M${x + 3} 104 L${x + 4} 112 M${x + 8} 104 L${x + 12} 111`} stroke="#9fc6d6" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      ))}
+      {/* bipolar cells (yellow) */}
+      <g stroke="#f1b83d" strokeWidth="2" fill="none" strokeLinecap="round">
+        <path d="M62 112 Q70 118 82 122 M102 112 Q94 118 82 122 M82 112 L82 122" />
+        <path d="M130 114 L136 122 M142 114 L136 122" />
+        <path d="M170 112 Q176 118 180 122 M190 112 Q184 118 180 122" />
+        <path d="M222 114 Q230 118 236 122 M256 112 Q246 118 236 122" />
+      </g>
+      {bipolars.map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="134" rx="7" ry="17" fill="#f1b83d" />
+          <ellipse cx={x} cy="132" rx="3.2" ry="4.6" fill="#7d4aa3" />
+          <line x1={x} y1="150" x2={x} y2="156" stroke="#f1b83d" strokeWidth="2" />
+        </g>
+      ))}
+      {/* ganglion cells (pale blue) */}
+      <g stroke="#d2e2ec" strokeWidth="2" fill="none" strokeLinecap="round">
+        <path d="M82 156 Q88 160 96 164 M136 156 Q160 160 176 164 M180 156 L176 164 M236 156 Q232 160 232 164" />
+      </g>
+      {ganglia.map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="168" rx="13" ry="10" fill="#d2e2ec" stroke="#9fb6c6" strokeWidth="1" />
+          <ellipse cx={x} cy="168" rx="4.4" ry="6" fill="#8a50a8" />
+        </g>
+      ))}
+      {/* light enters from below */}
+      <path d="M160 182 L174 192 L166 192 L166 200 L154 200 L154 192 L146 192 Z" fill="url(#pr-arrow)" />
     </svg>
   )
 }

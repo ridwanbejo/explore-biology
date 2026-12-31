@@ -126,7 +126,7 @@ export const CATALOG: SubApp[] = [
     organism: 'Rod and cone cells of the retina',
     italicOrganism: false,
     summary:
-      'The light-sensing cells of the eye. Explore 13 structures: a rod and a cone from outer segment to synaptic terminal, their pigment disks, the connecting cilium, a melanopsin ganglion cell, and the mosaic of rods and cones across the retina.',
+      'The light-sensing cells of the eye. Explore 13 structures in a strip of retina: rods and cones from outer segment to synaptic terminal, their pigment disks, the connecting cilium, a melanopsin ganglion cell, and the mosaic of rods and cones across the retina.',
     group: 'Animal cells',
     topics: ['Nervous system', 'Sensory systems', 'Vision', 'Cell membrane', 'Organelles'],
     partNames: PHOTORECEPTOR_PART_LIST.map((p) => p.name),
